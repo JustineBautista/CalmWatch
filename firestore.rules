@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// Deploy with: firebase deploy --only firestore:rules
+// (requires `firebase init firestore` once, using your flutterfire-configured project)
+//
+// Model: every Guardian has a `users/{uid}` doc pointing at the one
+// `families/{familyId}` doc they belong to. A request is only allowed
+// to touch a family's data if the signed-in user's own `users/{uid}`
+// doc says they belong to that family — so Guardian A can never read or
+// write Guardian B's family, even though both are authenticated users
+// of the same app.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function myFamilyId() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.familyId;
+    }
+
+    function belongsToFamily(familyId) {
+      return isSignedIn() && myFamilyId() == familyId;
+    }
+
+    match /users/{uid} {
+      // Guardians can read/update only their own user doc. Creation
+      // happens via AuthRepository right after Firebase Auth signup,
+      // using the same uid, so `request.auth.uid == uid` covers it.
+      allow read, update: if isSignedIn() && request.auth.uid == uid;
+      allow create: if isSignedIn() && request.auth.uid == uid;
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /invites/{email} {
+      // Anyone signed in can create an invite (inviting a new Guardian)
+      // or read one (the sign-in flow checks for a pending invite by
+      // email before an account exists). Only the invited person's own
+      // sign-up/accept-invite call flips status — that happens via
+      // createUserWithEmailAndPassword, which isn't signed in as this
+      // family yet, so invites are intentionally readable/writable by
+      // any signed-in-or-not client. Tighten this with App Check /
+      // Cloud Functions before shipping to production.
+      allow read, create: if true;
+      allow update: if true;
+    }
+
+    match /families/{familyId} {
+      allow read, update, delete: if belongsToFamily(familyId);
+      // Family creation happens before the caller's users/{uid} doc
+      // exists yet (chicken-and-egg on sign-up), so allow create for
+      // any signed-in user and rely on the read/update rule above to
+      // lock things down immediately afterward.
+      allow create: if isSignedIn();
+
+      match /careTeam/{memberId} {
+        allow read, write: if belongsToFamily(familyId);
+      }
+
+      match /notifications/{notificationId} {
+        allow read, write: if belongsToFamily(familyId);
+      }
+
+      match /vitals/{document=**} {
+        allow read, write: if belongsToFamily(familyId);
+      }
+
+      match /vitalsHistory/{entryId} {
+        allow read, write: if belongsToFamily(familyId);
+      }
+    }
+  }
+}

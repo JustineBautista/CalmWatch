@@ -1,0 +1,23 @@
+[debug] [2026-09-28T07:16:43.652Z] ----------------------------------------------------------------------
+[debug] [2026-09-28T07:16:43.656Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\asus\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js projects:addfirebase calmwatch-capstone-0928-7631
+[debug] [2026-09-28T07:16:43.656Z] CLI Version:   15.31.0
+[debug] [2026-09-28T07:16:43.656Z] Platform:      win32
+[debug] [2026-09-28T07:16:43.656Z] Node Version:  v25.2.1
+[debug] [2026-09-28T07:16:43.657Z] Detected Agent: github_copilot_vscode_agent
+[debug] [2026-09-28T07:16:43.657Z] Time:          Mon Sep 28 2026 15:16:43 GMT+0800 (Philippine Standard Time)
+[debug] [2026-09-28T07:16:43.657Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-09-28T07:16:43.668Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-09-28T07:16:43.668Z] > authorizing via signed-in user (justinebautista080705@gmail.com)
+[debug] [2026-09-28T07:16:43.696Z] Checked if tokens are valid: true, expires at: 1790582978043
+[debug] [2026-09-28T07:16:43.696Z] Checked if tokens are valid: true, expires at: 1790582978043
+[debug] [2026-09-28T07:16:43.697Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1beta1/projects/calmwatch-capstone-0928-7631:addFirebase [none]
+[debug] [2026-09-28T07:16:44.213Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1beta1/projects/calmwatch-capstone-0928-7631:addFirebase 403
+[debug] [2026-09-28T07:16:44.214Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/calmwatch-capstone-0928-7631:addFirebase {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[debug] [2026-09-28T07:16:44.215Z] Request to https://firebase.googleapis.com/v1beta1/projects/calmwatch-capstone-0928-7631:addFirebase had HTTP Error: 403, The caller does not have permission
+[debug] [2026-09-28T07:16:44.300Z] FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/calmwatch-capstone-0928-7631:addFirebase had HTTP Error: 403, The caller does not have permission
+    at responseToError (C:\Users\asus\AppData\Roaming\npm\node_modules\firebase-tools\lib\responseToError.js:53:12)
+    at RetryOperation._fn (C:\Users\asus\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:415:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[error] 
+[error] Error: Failed to add Firebase to Google Cloud Platform project. See firebase-debug.log for more info.
